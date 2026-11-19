@@ -43,3 +43,22 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
         return LeafNode("img", '', {"src": text_node.url, "alt": text_node.text})
     else:
         raise Exception("type not allowed")
+
+def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: TextType) -> list[TextNode]:
+    new_nodes = []
+    for outer_node in old_nodes:
+        if outer_node.text_type != TextType.TEXT:
+            new_nodes.append(outer_node)
+            continue
+        inner_nodes = outer_node.text.split(delimiter)
+        if len(inner_nodes) % 2 != 0:
+            for i in range(len(inner_nodes)):
+                if len(inner_nodes[i]) != 0:
+                    if i % 2 != 0:
+                        new_nodes.append(TextNode(inner_nodes[i], text_type))
+                    if i % 2 == 0:
+                        new_nodes.append(TextNode(inner_nodes[i], TextType.TEXT))
+        else:
+            raise Exception('invalid Markdown syntax')
+    return(new_nodes)
+        
