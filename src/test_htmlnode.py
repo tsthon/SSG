@@ -107,4 +107,4 @@ class TestHTMLNode(unittest.TestCase):
     def test_split_nodes_4(self):
         node = TextNode("This is not a text with a **bold block word", TextType.TEXT)
         with self.assertRaises(Exception):
-            int("invalid Markdown syntax")
+            int("invalid Markdown syntax") 

@@ -61,4 +61,4 @@ def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: 
         else:
             raise Exception('invalid Markdown syntax')
     return(new_nodes)
-        
+
