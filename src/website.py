@@ -1,15 +1,17 @@
+from pathlib import Path
+import pathlib
 from extract import extract_title
 from markdown_blocks import markdown_to_html_node
 import os, shutil
 
 def copy_static(static: str, public:str) -> None:
     for name in os.listdir(static):
-        obj_path = os.path.join(static, name)
-        if os.path.isfile(obj_path):
-            shutil.copy(obj_path, os.path.join(public, name))
+        object_path = os.path.join(static, name)
+        if os.path.isfile(object_path):
+            shutil.copy(object_path, os.path.join(public, name))
         else:
             os.mkdir(os.path.join(public, name))
-            copy_static(obj_path, os.path.join(public, name))
+            copy_static(object_path, os.path.join(public, name))
 
 def generate_page(from_path, template_path, dest_path):
     print(f'Generating page from {from_path} to {dest_path} using {template_path}')
@@ -32,4 +34,11 @@ def generate_page(from_path, template_path, dest_path):
         f.write(template_file)
 
 def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
-    pass
+    for name in os.listdir(dir_path_content):
+        name_path = Path(name)
+        object_path = os.path.join(dir_path_content, name)
+        if os.path.isfile(object_path) and name.endswith(".md"):
+            dest_path = Path(os.path.join(dest_dir_path, name)).with_suffix(".html")            
+            generate_page(object_path, template_path, dest_path)
+        elif os.path.isdir(object_path):
+            generate_pages_recursive(object_path, template_path, os.path.join(dest_dir_path, name))
