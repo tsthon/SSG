@@ -70,3 +70,9 @@ def text_to_textnodes(text: str) -> list[TextNode]:
     nodes = split_nodes_image(nodes)
     nodes = split_nodes_link(nodes)
     return nodes
+
+def extract_title(markdown: str) -> str:
+    if markdown.startswith("# "):
+        return markdown.lstrip("# ")
+    else:
+        raise Exception("no h1 header")
